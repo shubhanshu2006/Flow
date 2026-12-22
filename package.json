@@ -1,0 +1,42 @@
+{
+  "name": "flow-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "postinstall": "wxt prepare",
+    "typecheck": "wxt prepare && tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run tests/unit",
+    "test:browser": "node --test tests/browser.test.mjs tests/vault-persistence.test.mjs",
+    "test:forms": "node --test tests/form-compatibility.test.mjs"
+  },
+  "dependencies": {
+    "cmdk": "^1.1.1",
+    "dexie": "^4.4.7",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@wxt-dev/module-react": "1.2.2",
+    "eslint": "^10.17.0",
+    "playwright": "^1.58.0",
+    "postcss": "^8",
+    "tailwindcss": "3.4.19",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vitest": "^4",
+    "wxt": "0.21.5"
+  }
+}
