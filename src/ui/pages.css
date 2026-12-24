@@ -1,0 +1,84 @@
+@tailwind utilities;
+:root {
+  --accent:#5046df;
+  --line:#dce0ee;
+  --muted:#555f78;
+  --shadow:0 8px 30px #212f6009,0 2px 5px #212f6006;
+  font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; color:#191e35; font:inherit; font-size:15px;
+  background:radial-gradient(ellipse at 15% 0%,#e8eaff,transparent 52%),#f6f7fb;
+  background-attachment:fixed;
+}
+main { margin:clamp(20px,6vh,72px) auto; padding:0 5vw; box-sizing:content-box; overflow-wrap:anywhere }
+header, .vault header span {
+  display:flex; align-items:center; gap:12px; color:#5149b8;
+  font-size:12px; font-weight:700; letter-spacing:.12em;
+}
+.brand,header:not(.vault header)::before,.vault header span::before {
+  content:""; display:inline-block; width:30px; height:30px; flex:none;
+  border-radius:9px;
+  box-shadow:0 3px 9px #504adc30,inset 0 1px 1px #ffffff60;
+  position:relative;
+  background:
+    linear-gradient(white,white) 9px 8px/15px 3px no-repeat,
+    linear-gradient(white,white) 7px 14px/12px 3px no-repeat,
+    linear-gradient(white,white) 5px 20px/8px 3px no-repeat,
+    linear-gradient(140deg,#9398ff,#4740e5);
+}
+h1,.vault h1 { font-size:clamp(26px,4vw,36px); line-height:1.18; letter-spacing:-.045em; margin:20px 0 10px }
+h2 { letter-spacing:-.025em; font-size:20px }
+p,small { color:var(--muted) }
+p:empty { display:none }
+a { color:var(--accent) }
+.settings,main:has(>label input[type=file]),.locked,article,main>footer,.source:has(label),.scroll,.grid,
+.vault :is(section,details,aside) {
+  background:white; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+}
+.settings,.locked,main:has(>label input[type=file]) { padding:clamp(20px,4vw,44px) }
+main:has(>.popup) { margin:0; padding:0 }
+main:has(>label input[type=file]) { box-sizing:border-box; width:92% }
+main:has(>.vault) { max-width:48rem }
+.settings { max-width:620px; margin:auto }
+.settings h2 { border-top:1px solid var(--line); padding-top:22px; margin:24px 0 0 }
+.settings label { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:24px }
+.settings code { color:#443eb0; background:#f0f1ff; padding:3px 6px; border-radius:6px; overflow-wrap:anywhere }
+button,select,input,textarea,.image-editor a {
+  font:inherit; color:inherit; accent-color:var(--accent); max-width:100%; min-width:0;
+}
+button,select,textarea,input:not([type=checkbox]),.image-editor a {
+  background:white; border:1px solid #cbd1e1; border-radius:10px; padding:10px 14px;
+}
+button,summary,select,input[type=checkbox] { cursor:pointer }
+button,.image-editor a { font-weight:600; box-shadow:0 2px 3px #1f255009 }
+button:hover:enabled,summary:hover { color:var(--accent); background:#f1f2ff }
+button:disabled { opacity:.55; cursor:default }
+button.primary,.vault form button:not([type=button]),.image-editor button.create-copy,.image-editor a {
+  background:var(--accent); border:1px solid #463dcf; color:white; font-weight:600;
+  box-shadow:0 4px 10px #5146df26,inset 0 1px #ffffff35;
+}
+:is(button.primary,.vault form button:not([type=button]),button.create-copy,.image-editor a):hover { background:#4036c3; color:white }
+:focus-visible { outline:3px solid #7171ef; outline-offset:3px }
+input[type=checkbox] { width:17px; height:17px; flex:none }
+input[type=file] { background:#f7f7ff; border:1px dashed #989de0; padding:24px 16px; width:100% }
+input::file-selector-button { background:#e3e5ff; color:#393590; font:inherit; font-weight:600; border:none; border-radius:8px; padding:9px 14px; margin-right:12px; cursor:pointer }
+.vault { padding:0 }
+.vault.locked { max-width:480px; margin:10vh auto; padding:clamp(20px,4vw,40px) }
+.vault header { display:block; border:none; letter-spacing:normal; color:inherit; font:inherit }
+.vault header span { text-transform:uppercase }
+.vault :is(section,details,aside) { padding:clamp(16px,3vw,28px) }
+.vault label { font-weight:550; gap:6px }
+.vault article { border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; padding:16px 0 }
+.vault.locked form button { width:100%; margin:6px 0 }
+.vault.locked details { padding:18px 0 0; margin:20px 0 0; border:0; border-top:1px solid var(--line); box-shadow:none; border-radius:0; color:#a13043; font-size:14px }
+[role=status]:not(:empty),.valid { color:#373290; background:#eeefff; border-radius:9px; padding:10px 14px }
+[role=alert] { color:#a12c41 }
+article:has(input[type=checkbox]:checked) { border-color:#928bff }
+blockquote { border-color:#928bff }
+thead th,th { background:#eef0ff; color:#38366b }
+tbody tr:nth-child(even):not(.different) { background:#f8f9ff }
+td,th { border-color:var(--line) }
+@media(max-width:600px) { .source, .line { flex-wrap:wrap } }
