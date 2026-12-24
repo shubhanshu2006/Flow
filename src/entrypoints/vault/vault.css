@@ -1,0 +1,20 @@
+@layer layout {
+body { background:#f4f6f1; color:#1c312a; color-scheme:light; }
+main { max-width:48rem; margin:auto; }
+.vault { padding:clamp(1rem,4vw,3rem); }
+.vault header { border-bottom:2px solid #739286; margin-bottom:1rem; }
+.vault header span { color:#476557; font-weight:650; }
+.vault h1 { font-size:2rem; }
+.vault section,.vault details,.vault aside { background:white; padding:1rem; margin:1rem 0; border:1px solid #cbd7cd; border-radius:10px; }
+.vault fieldset { border:0; padding:0; margin-top:1rem; min-width:0; }
+.vault legend { font-weight:650; }
+.vault label { display:grid; gap:.25rem; margin:.75rem 0; }
+.vault input,.vault select,.vault textarea { font:inherit; padding:.45rem; border:1px solid #94a69d; border-radius:5px; }
+.vault button { margin:.2rem .3rem .2rem 0; background:#e6efe7; color:#173729; border:1px solid #9aac9f; }
+.vault button:disabled { opacity:.55; }
+.vault article { padding:.5rem 0; border-top:1px solid #d5ded7; overflow-wrap:anywhere; }
+.vault summary { cursor:pointer; font-weight:600; }
+.vault article > textarea, .vault article > input, .vault article select { box-sizing:border-box; width:100%; min-width:0; }
+.vault article label:has(input[type=checkbox]) { display:flex; align-items:center; gap:.5rem; }
+
+}
