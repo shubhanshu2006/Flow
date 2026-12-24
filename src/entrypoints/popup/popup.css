@@ -1,0 +1,27 @@
+.popup {
+  width: 352px;
+  padding: 20px;
+  background: radial-gradient(ellipse at 95% -20%, #383870, transparent 58%), #111421;
+  color: #f9faff;
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+}
+.popup h1, .popup a, .popup button, .popup footer { display:flex; align-items:center; gap:12px }
+.popup h1 { font-size:23px; margin:0 0 20px; letter-spacing:-.045em }
+.popup a, .popup button {
+  color:inherit; width:100%; padding:12px; border:1px solid transparent;
+  background:transparent; text-decoration:none; border-radius:12px;
+  font:inherit; font-weight:550; text-align:left;
+}
+.popup .launch { background:#b5bdff; color:#171a3a; font-weight:650; box-shadow:0 4px 20px #7275ff20 }
+.popup .launch:hover { background:#ccd2ff }
+.popup .keys { color:#b5bbd0; font-size:12px; text-align:center; margin:10px 0 18px }
+.popup kbd + kbd { margin-left:4px }
+.popup kbd { font:inherit; border:1px solid #ffffff30; padding:1px 5px; border-radius:5px }
+.popup nav { border-block:1px solid #ffffff18; padding:8px 0 }
+.popup nav :is(button,a):hover { background:#ffffff0d; color:white }
+.popup svg { color:#a5b2ff; flex:none }
+.popup .launch svg { color:inherit }
+.popup nav svg:last-child,.popup .launch svg:last-child { margin-left:auto; opacity:.68; width:16px }
+.popup footer { color:#bdc3d6; margin-top:16px; gap:8px; font-size:12px }
+.popup footer::before { content:""; width:6px; height:6px; border-radius:50%; background:#68dec2 }
+.popup [role=status]:not(:empty) { color:#ffcdad; background:#ffffff0a; padding:10px }
